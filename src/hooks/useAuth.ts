@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getSupabaseClient } from '../lib/supabase';
+import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
 import { authService, getDashboardRouteForRole } from '../services/auth.service';
 import type { Profile } from '../types/database';
 
@@ -9,6 +9,11 @@ export function useAuth() {
   const [error, setError] = useState<string | null>(null);
 
   const refreshProfile = useCallback(async () => {
+    if (!isSupabaseConfigured()) {
+      setProfile(null);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -23,6 +28,10 @@ export function useAuth() {
   }, []);
 
   useEffect(() => {
+    if (!isSupabaseConfigured()) {
+      setLoading(false);
+      return;
+    }
     void refreshProfile();
     const supabase = getSupabaseClient();
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {

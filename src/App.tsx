@@ -1,8 +1,10 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { isSupabaseConfigured } from './lib/supabase';
 import { AdminDashboard } from './pages/AdminDashboard';
 import {
   AuthCallbackPage,
@@ -23,9 +25,15 @@ import { NgoDashboard } from './pages/NgoDashboard';
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-[#FBF7FF] text-[#191322]">
-        <Navbar />
+    <ErrorBoundary>
+      <BrowserRouter>
+        <div className="flex min-h-screen flex-col bg-[#FBF7FF] text-[#191322]">
+          {!isSupabaseConfigured() && (
+            <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-semibold text-amber-800">
+              Supabase environment variables (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY) are not configured on this deployment yet.
+            </div>
+          )}
+          <Navbar />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -68,9 +76,10 @@ export const App: React.FC = () => {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 };
 
