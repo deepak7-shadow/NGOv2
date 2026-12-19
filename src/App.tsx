@@ -22,6 +22,10 @@ import {
 } from './pages/ExplorePages';
 import { HomePage } from './pages/HomePage';
 import { NgoDashboard } from './pages/NgoDashboard';
+import { AdminCoordinationPage } from './pages/coordination/AdminCoordinationPage';
+import { ExploreNeedsPage } from './pages/coordination/ExploreNeedsPage';
+import { FulfilmentTrackingPage } from './pages/coordination/FulfilmentTrackingPage';
+import { NgoCoordinationPage } from './pages/coordination/NgoCoordinationPage';
 
 export const App: React.FC = () => {
   return (
@@ -69,6 +73,33 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute allowedRoles={['ADMIN']}>
                   <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Community Need Coordination Engine Routes */}
+            <Route path="/coordination/needs" element={<ExploreNeedsPage />} />
+            <Route
+              path="/coordination/fulfilment/:contributionId"
+              element={
+                <ProtectedRoute>
+                  <FulfilmentTrackingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/coordination/ngo"
+              element={
+                <ProtectedRoute allowedRoles={['NGO']}>
+                  <NgoCoordinationPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/coordination/admin"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <AdminCoordinationPage />
                 </ProtectedRoute>
               }
             />

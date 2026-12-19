@@ -49,3 +49,6 @@ verify_jwt = true
 
 [functions.ngo-workflow]
 verify_jwt = true
+
+[functions.coordination-engine]
+verify_jwt = true

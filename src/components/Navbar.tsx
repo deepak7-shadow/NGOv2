@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Heart, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
+import { ChevronDown, Heart, LayoutDashboard, LogOut, Menu, Sparkles, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { NotificationBell } from './NotificationBell';
 
 export const Navbar: React.FC = () => {
   const { profile, isAuthenticated, dashboardRoute, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [coordOpen, setCoordOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -46,6 +47,52 @@ export const Navbar: React.FC = () => {
           <NavLink to="/campaigns" className={navLinkClass}>
             Campaigns
           </NavLink>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setCoordOpen((o) => !o)}
+              className="inline-flex items-center gap-1 py-1 text-sm font-medium text-[#4B4458] transition hover:text-[#7629D9]"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#7629D9]" />
+              Coordination
+              <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+            {coordOpen && (
+              <div
+                onMouseLeave={() => setCoordOpen(false)}
+                className="absolute left-0 z-50 mt-2 w-60 rounded-2xl border border-[#EBD5FF] bg-white p-2 shadow-hope"
+              >
+                <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9A8FB0]">
+                  Community Need Coordination
+                </p>
+                <Link
+                  to="/coordination/needs"
+                  onClick={() => setCoordOpen(false)}
+                  className="block rounded-xl px-3 py-2 text-xs font-semibold text-[#191322] hover:bg-[#FBF7FF] hover:text-[#7629D9]"
+                >
+                  Explore Community Needs
+                </Link>
+                {profile?.role === 'NGO' && (
+                  <Link
+                    to="/coordination/ngo"
+                    onClick={() => setCoordOpen(false)}
+                    className="block rounded-xl px-3 py-2 text-xs font-semibold text-[#191322] hover:bg-[#FBF7FF] hover:text-[#7629D9]"
+                  >
+                    NGO Requirement & Pool Hub
+                  </Link>
+                )}
+                {profile?.role === 'ADMIN' && (
+                  <Link
+                    to="/coordination/admin"
+                    onClick={() => setCoordOpen(false)}
+                    className="block rounded-xl px-3 py-2 text-xs font-semibold text-[#191322] hover:bg-[#FBF7FF] hover:text-[#7629D9]"
+                  >
+                    Admin Coordination Analytics
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
           <a href="/#how-it-works" className="text-sm font-medium text-[#4B4458] transition hover:text-[#7629D9]">
             How It Works
           </a>
@@ -121,6 +168,19 @@ export const Navbar: React.FC = () => {
             <Link to="/campaigns" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-[#4B4458]">
               Campaigns
             </Link>
+            <Link to="/coordination/needs" onClick={() => setMobileOpen(false)} className="text-sm font-semibold text-[#7629D9]">
+              Community Need Coordination
+            </Link>
+            {profile?.role === 'NGO' && (
+              <Link to="/coordination/ngo" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-[#4B4458]">
+                NGO Coordination Hub
+              </Link>
+            )}
+            {profile?.role === 'ADMIN' && (
+              <Link to="/coordination/admin" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-[#4B4458]">
+                Admin Coordination Analytics
+              </Link>
+            )}
             <a href="/#how-it-works" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-[#4B4458]">
               How It Works
             </a>
